@@ -1,0 +1,54 @@
+{
+ "nach": 5.0,
+ "von": 20.0,
+ "zeilen": [
+  {
+   "bilanz": 6.536624316620769e-16,
+   "c_wirklich": 1.0,
+   "ganzzahlig": true,
+   "l1": 2.507860585865274e-12,
+   "schritte": 100,
+   "zellen": 300
+  },
+  {
+   "bilanz": 4.667292235124765e-16,
+   "c_wirklich": 1.0025062656641603,
+   "ganzzahlig": false,
+   "l1": 0.4001145169311348,
+   "schritte": 133,
+   "zellen": 400
+  },
+  {
+   "bilanz": 1.5862932476997544e-15,
+   "c_wirklich": 1.0,
+   "ganzzahlig": true,
+   "l1": 5.788169943343747e-12,
+   "schritte": 200,
+   "zellen": 600
+  },
+  {
+   "bilanz": 1.7259415616062043e-15,
+   "c_wirklich": 0.9987515605493134,
+   "ganzzahlig": false,
+   "l1": 0.12513475492816065,
+   "schritte": 267,
+   "zellen": 800
+  },
+  {
+   "bilanz": 2.5651151839453575e-15,
+   "c_wirklich": 1.0,
+   "ganzzahlig": true,
+   "l1": 7.42833350386718e-12,
+   "schritte": 400,
+   "zellen": 1200
+  },
+  {
+   "bilanz": 3.0778541251091264e-15,
+   "c_wirklich": 1.0006253908692933,
+   "ganzzahlig": false,
+   "l1": 0.09977673874900284,
+   "schritte": 533,
+   "zellen": 1600
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "n": {
+  "10": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 1022,
+   "zustaende": 1024
+  },
+  "11": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 2046,
+   "zustaende": 2048
+  },
+  "12": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 4094,
+   "zustaende": 4096
+  },
+  "13": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 8190,
+   "zustaende": 8192
+  },
+  "14": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 16382,
+   "zustaende": 16384
+  },
+  "3": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 6,
+   "zustaende": 8
+  },
+  "4": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 14,
+   "zustaende": 16
+  },
+  "5": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 30,
+   "zustaende": 32
+  },
+  "6": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 62,
+   "zustaende": 64
+  },
+  "7": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 126,
+   "zustaende": 128
+  },
+  "8": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 254,
+   "zustaende": 256
+  },
+  "9": {
+   "daganzo_q_gleich_n_weicht_von_184_ab": 0,
+   "daganzo_q_halbe_weicht_vom_godunov_ab": 0,
+   "godunov_weicht_ab": 510,
+   "zustaende": 512
+  }
+ }
+}

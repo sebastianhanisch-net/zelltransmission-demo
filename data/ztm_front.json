@@ -1,0 +1,71 @@
+{
+ "dauertest": {
+  "ausserhalb": 0,
+  "bilanz": 6.8837718535567426e-15,
+  "laeufe": 300
+ },
+ "engpass": {
+  "dreieck|200": {
+   "abfluss_rel": 0.0,
+   "anzahl": 100,
+   "groesste": 0.18237171013639752,
+   "mittel": 0.017547220790720998
+  },
+  "dreieck|800": {
+   "abfluss_rel": 0.0,
+   "anzahl": 100,
+   "groesste": 0.09920911797332721,
+   "mittel": 0.0032773768566123707
+  },
+  "greenshields|200": {
+   "abfluss_rel": 0.0,
+   "anzahl": 100,
+   "groesste": 0.04023833262841414,
+   "mittel": 0.004922625157651428
+  },
+  "greenshields|800": {
+   "abfluss_rel": 0.0,
+   "anzahl": 100,
+   "groesste": 0.01630722529228512,
+   "mittel": 0.0015066908691891757
+  }
+ },
+ "stoesse": {
+  "dreieck|200": {
+   "anzahl": 200,
+   "aufloesung": 3.0,
+   "groesste": 0.6070649310767,
+   "mittel": 0.030000126401609633
+  },
+  "dreieck|3200": {
+   "anzahl": 200,
+   "aufloesung": 0.1875,
+   "groesste": 0.06994579016524938,
+   "mittel": 0.0012402448305891675
+  },
+  "dreieck|800": {
+   "anzahl": 200,
+   "aufloesung": 0.75,
+   "groesste": 0.19530847631450854,
+   "mittel": 0.003956247114061059
+  },
+  "greenshields|200": {
+   "anzahl": 200,
+   "aufloesung": 3.0,
+   "groesste": 0.49937790655503,
+   "mittel": 0.03900861086631439
+  },
+  "greenshields|3200": {
+   "anzahl": 200,
+   "aufloesung": 0.1875,
+   "groesste": 0.03314129667250043,
+   "mittel": 0.0016722718430554418
+  },
+  "greenshields|800": {
+   "anzahl": 200,
+   "aufloesung": 0.75,
+   "groesste": 0.14537580422513602,
+   "mittel": 0.006651666976175731
+  }
+ }
+}

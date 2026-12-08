@@ -1,0 +1,16 @@
+{
+ "mittel4_gegen_mittel8_stoss_dreieck": {
+  "200": {
+   "lagen_gegen": 8,
+   "relativ": 0.02982162543240472
+  },
+  "3200": {
+   "lagen_gegen": 8,
+   "relativ": 0.025497891945063824
+  },
+  "800": {
+   "lagen_gegen": 8,
+   "relativ": 0.01591772584705058
+  }
+ }
+}
