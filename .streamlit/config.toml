@@ -1,5 +1,2 @@
-[server]
-port = 11311
-
 [browser]
 gatherUsageStats = false
