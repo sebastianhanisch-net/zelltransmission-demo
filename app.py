@@ -85,6 +85,17 @@ der Expander **📐 Mathematische Formulierung**.
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/stauwellen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Stauende ist die Grenze zwischen freier Fahrt und dicht gedrängten Wagen. Kommen hinten mehr Wagen nach, als im Stau weiterfahren, wandert diese Grenze **gegen die Fahrtrichtung**, obwohl alle vorwärts fahren. Wie schnell, lässt sich abzählen. Die Demo zerlegt eine Straße in kurze Abschnitte, die Zellen. Jede gibt an die nächste höchstens so viele Fahrzeuge weiter, wie sie schicken und die nächste aufnehmen kann. Dieses Rechenverfahren heißt **Zelltransmissionsmodell**. Die Demo vergleicht sein Ergebnis mit der genauen Lösung: Wie weit liegt die Grenze daneben, und was bringen kürzere Zellen? Ist der Zeitschritt zu groß, kann die Rechnung falsch werden, ohne zu warnen. Alle Werte sind angenommen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/stauwellen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Zelltransmissionsmodell", expanded=True):
     st.markdown(
         r"""
@@ -353,6 +364,26 @@ C ≤ v_f / max(v_f, w) ergibt sich aus zwei Schranken (📐-Expander) und ist a
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/stauwellen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein Fundamentaldiagramm $q(\rho)$ und die Dichten zu Beginn. Gesucht sind die Dichten zu einem späteren Zeitpunkt und die Antwort, wie gut das Zelltransmissionsmodell sie trifft.
+
+| Symbol | Bedeutung |
+|---|---|
+| $\rho$ | Dichte: Fahrzeuge je Kilometer |
+| $\rho_j$, $\rho_c$ | Staudichte (nichts fließt) und kritische Dichte (am meisten fließt) |
+| $q(\rho)$, $Q$ | Fluss in Fahrzeugen je Stunde; größter Fluss (Kapazität) |
+| $v_f$, $w$ | Geschwindigkeit im freien Verkehr; Tempo, mit dem Änderungen im Stau rückwärts laufen |
+| $\Delta x$, $\Delta t$ | Länge einer Zelle, Dauer eines Zeitschritts |
+| $C$ | CFL-Zahl: wie viele Zellen ein freies Fahrzeug je Schritt schafft |
+| $S$, $R$ | größter Fluss, den eine Zelle abgeben bzw. aufnehmen kann |
+| $s$ | Geschwindigkeit einer Grenze; negativ heißt gegen die Fahrtrichtung |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/stauwellen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben und gesucht.** Gegeben sind ein Fundamentaldiagramm $q(\rho)$ und Anfangsdichten, gesucht ist die Dichte $\rho(x, t)$ der Erhaltungsgleichung $\partial_t \rho + \partial_x q(\rho) = 0$ (LWR-Modell, Lighthill-Whitham-Richards), und
