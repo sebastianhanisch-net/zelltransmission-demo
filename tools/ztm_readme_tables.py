@@ -97,7 +97,7 @@ def ausmass():
 
 def front():
     s = E.tabelle("front")["stoesse"]
-    z = ["| Diagramm | N | größte Abweichung (km/h) | mittlere (km/h) | Messauflösung dx/(T/2) (km/h) |", "|---|---|---|---|---|"]
+    z = ["| Diagramm | N | größte Abweichung (km/h) | mittlere (km/h) | Vergleichsmaß dx/(T/2) (km/h) |", "|---|---|---|---|---|"]
     for name, titel in (("dreieck", "Dreieck"), ("greenshields", "Greenshields")):
         for n in (200, 800, 3200):
             r = s[f"{name}|{n}"]

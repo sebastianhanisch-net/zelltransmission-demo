@@ -3,7 +3,7 @@ Sätze als Bedingungen über die ganzen Reihen geprüft. Zahlen aus der Planung 
 
 Zahl in der README -> Test:
 * Tabellen (Front, Engpass, Ordnung, C = 0,5, feine Zellen, Lagen, Schwelle, zwei Gesichter, Klassen, Ausmaß, C = 1, Regel 184): `test_tabelle_steht_in_der_readme[...]`
-* 300 Läufe, Bilanzfehler, keine Zelle außerhalb: `test_dauertest_aussage`; Messauflösung: `test_front_innerhalb_der_messaufloesung`
+* 300 Läufe, Bilanzfehler, keine Zelle außerhalb: `test_dauertest_aussage`; Vergleichsmaß: `test_front_innerhalb_der_messaufloesung`; Zwei Tripel über C*: `test_zwei_tripel_verlassen_den_bereich_nur_ueber_cstern`
 * Engpassfälle (Q_B-Bereich, 3 %, |s| 2 bis 28): `test_engpassfaelle_haben_die_beschriebene_form`; Abfluss gleich Q_B: `test_abfluss_gleich_q_b`
 * Bänder, Urteile „im Band“, „offen“: `test_alle_ordnungen_liegen_in_ihrem_band`, `test_feine_zellen_urteil_offen_und_kriterium`
 * Schwelle: `test_schwelle_*`; „Δx/Δt ≥ min(u, w)“ bis 5: `test_alte_zeitschrittform_erlaubte_c_bis_5`
@@ -61,7 +61,7 @@ def test_dauertest_aussage():
 
 
 def test_front_innerhalb_der_messaufloesung():
-    """Für jede Zeile der Front-Tabelle: größte Abweichung kleiner als die Messauflösung dx/(T/2) = (24/N)/(0,04) km/h."""
+    """Für jede Zeile der Front-Tabelle: größte Abweichung kleiner als das Vergleichsmaß dx/(T/2) = (24/N)/(0,04) km/h."""
     s = daten("front")["stoesse"]
     for k, v in s.items():
         n = int(k.split("|")[1])
@@ -155,6 +155,33 @@ def test_schwelle_vorhersage_und_erste_verletzung():
         assert v["erste_verletzung"] == pytest.approx(round(v["vorhersage"] + 0.01, 2))      # nächster Rasterpunkt über C*
         assert v["verletzungen_bis_cstern"] == 0 and v["tripel_dort"] > 0
     assert "das erste C mit einer Verletzung im Raster ist der nächste Rasterpunkt darüber" in README
+
+
+def test_zwei_tripel_verlassen_den_bereich_nur_ueber_cstern():
+    """Die Begründung der Schwelle: bis C* bleiben die beiden Tripel zulässig, darüber verlässt das passende den Bereich."""
+    for fd in (K.dreieck(100.0, 20.0), K.dreieck(100.0, 100.0), K.dreieck(60.0, 150.0), K.greenshields()):
+        duenn = np.array([0.0, 0.01, 0.0])
+        voll = np.array([fd.rho_j, fd.rho_j - 0.01, fd.rho_j])
+
+        def mitte(rho, c):
+            neu, _ = K.schritt(fd, rho, c / fd.vf, links=float(rho[0]), rechts=float(rho[2]))
+            return neu[1]
+
+        cstern = K.cfl_schwelle(fd)
+        assert mitte(duenn, cstern) >= -1e-12 and mitte(voll, cstern) <= fd.rho_j + 1e-12
+        if fd.w > fd.vf:
+            assert mitte(voll, 1.01 * cstern) > fd.rho_j
+        else:
+            assert mitte(duenn, 1.01 * cstern) < 0
+    assert "ergibt sich aus zwei Schranken" in README and "nicht bewiesen" not in README and "nicht bewiesen" not in APP
+
+
+def test_keine_front_messung_wird_als_stoss_messung_bezeichnet():
+    """Im Dreieck sind 165 der 200 Zufallssprünge Kontakte."""
+    fd = K.dreieck()
+    spruenge = M.zufalls_stoesse(fd, MT.SEEDS["stoesse_tri"], 200)
+    assert sum(1 for l, r in spruenge if l >= fd.rho_c - 1e-9 or r <= fd.rho_c + 1e-9) == 165
+    assert "im Dreieck sind 165 davon Kontakte" in README and "200 zufällige Stöße" not in README
 
 
 def test_alte_zeitschrittform_erlaubte_c_bis_5():
@@ -255,7 +282,7 @@ def test_kernantworten_nennen_ihre_bedingungen_und_zahlen_aus_den_reihen():
     assert (k1, k2, k3) == ("success", "info", "warning")
     front = daten("front")
     assert f"{dez(front['stoesse']['dreieck|800']['groesste'], 2)} km/h (Dreieck)" in t1 and f"{dez(front['stoesse']['greenshields|800']['groesste'], 2)} km/h (Greenshields)" in t1
-    assert "je 200 zufällige Stöße" in t1 and "C ≤ 1" in t1
+    assert "je 200 zufällige Sprünge" in t1 and "C ≤ 1" in t1
     kv = daten("konvergenz")["faelle"]
     for k in ("dreieck|stoss_aufbau|0.9", "greenshields|stoss_aufbau|0.9", "greenshields|faecher_frei|0.9", "greenshields|aufloesung_120_30|0.9", "dreieck|kontakt_frei|0.9"):
         assert dez(kv[k]["ordnung"], 2) in t2, k

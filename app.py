@@ -241,7 +241,7 @@ st.dataframe(
     },
     hide_index=True, width="stretch",
 )
-st.caption("Eine Zeitschrittbedingung der Form Δx/Δt ≥ min(u, w) (hier ohne Quellenangabe) ist in dieser Messung nicht reproduziert: Sie erlaubte für (100, 20) ein C bis 5, gemessen wird ab 1,01 verletzt.")
+st.caption("Die Form mit min statt max, Δx/Δt ≥ min(v_f, w), genügt nicht: Sie erlaubte für (100, 20) ein C bis 5, gemessen wird ab 1,01 verletzt.")
 c_klasse = st.radio("Eingefroren: Anteil der Zufallspaare mit Dichten außerhalb [0, ρ_j], je 30 Paare und Klasse", (1.053, 1.25, 1.5), horizontal=True, key="e3_klassen_c", format_func=lambda v: f"C = {dez(v, 3)}")
 klassen = {name: [cfl["klassen"][f"{k}|{c_klasse}|{s}"]["anteil"] for s in C.SCHRITTE_WAHL] for k, name in (("F", "frei–frei"), ("G", "gestaut–gestaut"), ("A", "Auflösung (links gestaut, rechts frei)"), ("B", "Aufbau (links frei, rechts gestaut)"))}
 st.plotly_chart(build_klassen(klassen), width="stretch", key="klassen_chart")
@@ -286,7 +286,7 @@ st.subheader("🔬 Experiment 5 (Fachteil): Zelle gleich Fahrzeug, Regel 184")
 st.markdown(
     "Die **Regel 184** ist ein Zellularautomat für Verkehr: Jede Zelle ist leer (0) oder besetzt (1), ein Fahrzeug rückt vor, wenn die Zelle vor ihm frei ist. In der Daganzo-Form des CTM, "
     "$y_i = \\min(n_i, Q, N - n_{i+1})$ und $n_i' = n_i + y_{i-1} - y_i$, ist das genau dann Regel 184, wenn die Sendegrenze $Q$ mindestens so groß ist wie das Fassungsvermögen $N = 1$ je Zelle (bei 0/1-Zuständen wirkt jedes $Q \\ge 1$ gleich). "
-    "Mit $Q = N/2$ ist es das Godunov-CTM zum Diagramm $q = \\min(\\rho, 1 - \\rho)$ (Kapazität 1/2) und liefert Bruchwerte. Das ist eine Aufzählung dieser Demo; die Verwandtschaft von Regel 184 und Kinematic-Wave-Modell mit Dreiecksdiagramm ist in der Literatur bekannt (z. B. Daganzo 2006, nur Titel und Zusammenfassung gesehen)."
+    "Mit $Q = N/2$ ist es das Godunov-CTM zum Diagramm $q = \\min(\\rho, 1 - \\rho)$ (Kapazität 1/2) und liefert Bruchwerte. Das ist eine Aufzählung dieser Demo. Die Verwandtschaft ist beschrieben (Daganzo, „In Traffic Flow, Cellular Automata = Kinematic Waves“, Research Report UCB-ITS-RR-2004-5): Sein Automat CA(L) (so weit wie möglich vorrücken, höchstens θ Felder; für θ = 1 ist das die Bewegungsregel von Regel 184) stimmt bis auf etwa einen Stauabstand mit dem Kinematic-Wave-Modell mit Dreiecksdiagramm überein."
 )
 r1, r2c, r3 = st.columns([1, 2, 2])
 n5 = r1.slider("Ringlänge n", C.RING_MIN, C.RING_MAX, C.DEFAULT_RING, key="e5_n")
@@ -344,7 +344,7 @@ Die Wellengeschwindigkeit −20 km/h ist das w des Dreiecks, kein Messwert über
 
 **Grenzen.** Die Konvergenzordnungen gelten für diese Strecke (24 km), Endzeit 0,08 h, CFL-Zahl 0,9 und je Wellenart für die gemessenen Zustandspaare. Die Klassentabelle zum zu großen Zeitschritt beruht auf je 30
 Zufallspaaren; ihre Anteile schwanken mit der Stichprobe. Warum die Klassen gestaut–gestaut und Auflösung zulässig bleiben, frei–frei meist (73 bis 87 %) nicht und Aufbau teilweise (3 bis 23 %), ist nicht untersucht. Die Zeitschrittbedingung
-mit max(v_f, w) ist gemessen, am Original nicht gelesen; die Quellen der CTM-Literatur, die gelesen wurden, nennen Δt ≤ Δx/v_f. Gegen Messdaten ist nichts geprüft.
+C ≤ v_f / max(v_f, w) ergibt sich aus zwei Schranken (📐-Expander) und ist an Zufallstripeln nachgemessen. Gegen Messdaten ist nichts geprüft.
 
 **Bekannte Probleme.** Die „Live nachmessen“-Messung in Experiment 2 braucht einige Sekunden und läuft deshalb erst auf Knopfdruck.
         """
@@ -379,16 +379,20 @@ $$q_{G}(\rho) = v_f\,\rho\,\Bigl(1 - \frac{\rho}{\rho_j}\Bigr), \qquad \rho_c = 
 
 $$F_{i+1/2} = \min\bigl(S(\rho_i),\, R(\rho_{i+1})\bigr), \qquad \rho_i^{k+1} = \rho_i^{k} - \frac{\Delta t}{\Delta x}\,\bigl(F_{i+1/2} - F_{i-1/2}\bigr)$$
 
-**Exakte Lösung des Riemann-Problems** ($\rho_L$ links, $\rho_R$ rechts vom Sprung). Für $\rho_L < \rho_R$ ein Stoß mit der Rankine-Hugoniot-Geschwindigkeit
+**Exakte Lösung des Riemann-Problems** ($\rho_L$ links, $\rho_R$ rechts vom Sprung). Für $\rho_L < \rho_R$ ein Sprung (ein Stoß, im Dreieck auf demselben Ast ein Kontakt) mit der Rankine-Hugoniot-Geschwindigkeit
 
 $$s = \frac{q(\rho_R) - q(\rho_L)}{\rho_R - \rho_L}.$$
 
 Für $\rho_L > \rho_R$ ein Fächer: bei Greenshields $\rho(\xi) = \tfrac{\rho_j}{2}\bigl(1 - \xi / v_f\bigr)$ zwischen $\xi = v_f(1 - 2\rho_L/\rho_j)$ und $\xi = v_f(1 - 2\rho_R/\rho_j)$ mit $\xi = (x - x_0)/t$;
 im Dreieck nur Kontakte mit $v_f$ oder $-w$ und das Plateau $\rho_c$.
 
-**Zeitschrittbedingung** (hier gemessen, nicht bewiesen). Dichten bleiben in $[0, \rho_j]$ für
+**Zeitschrittbedingung.** Dichten bleiben in $[0, \rho_j]$ für
 
 $$C \le C^{*} = \frac{v_f}{\max(v_f,\, w)}.$$
+
+Begründung: Aus einer Zelle fließt höchstens $S(\rho_i) \le v_f\,\rho_i$ ab, und es fließt höchstens $R(\rho_i) \le w\,(\rho_j - \rho_i)$ zu (Greenshields: $w = v_f$). Daraus ergibt sich für die neue Dichte
+$\rho_i' \ge (1 - C)\,\rho_i \ge 0$ und $\rho_j - \rho_i' \ge (1 - C\,w/v_f)\,(\rho_j - \rho_i) \ge 0$. Darüber gibt es Zustände, die den Bereich verlassen: für $C > 1$ eine schwach belegte Zelle zwischen zwei leeren,
+für $C > v_f/w$ eine fast volle Zelle zwischen zwei vollen.
 
 **Fehler und Ordnung.** $E(N) = \int |\rho_{CTM} - \rho_{exakt}|\,dx$ in Fahrzeugen; die Ordnung $p$ ist die Steigung von $\log E$ über $\log \Delta x$, und $E(2N)/E(N) \approx 2^{-p}$.
 
@@ -404,9 +408,10 @@ $$y_i = \min\bigl(n_i,\; Q,\; N - n_{i+1}\bigr), \qquad n_i' = n_i + y_{i-1} - y
 
 Für $N = Q = 1$ und $n_i \in \{0, 1\}$ ist das Regel 184; für $N = 1$, $Q = 1/2$ das Godunov-CTM zum Diagramm $\min(\rho, 1 - \rho)$.
 
-**Literatur.** Das CTM stammt von Daganzo (1994 und 1995, Transportation Research Part B); das Godunov-Verfahren für Verkehrsmodelle erster Ordnung von Lebacque (1996). Beide Originale sind nicht gelesen. Senden und Empfangen
-und die Zeitschrittbedingung Δt ≤ Δx/v_f wurden an neueren Arbeiten gelesen (arXiv 1209.2361 „A link queue model of network traffic flow“, arXiv 2602.21852 „LightSim: A Lightweight Cell Transmission Model Simulator“, jeweils Teile über eine Seitenzusammenfassung).
-Das LWR-Modell: Lighthill und Whitham (1955), Richards (1956). „Regel 184 = Daganzo-Form mit Q = N“ ist eine eigene Aufzählung dieser Demo; die Verwandtschaft von Regel 184 und Kinematic-Wave-Modell ist in der Literatur bekannt (z. B. Daganzo 2006, Transportation Research Part B 40(5), nur Titel und Zusammenfassung gesehen). Alle Literaturangaben vor Veröffentlichung am Original prüfen.
+**Literatur.** Das CTM stammt von Daganzo: „The Cell Transmission Model. Part I“, PATH Research Report UCB-ITS-PRR-93-7 (1993). Dort ist die Zellenlänge die Strecke, die ein Fahrzeug bei freier Fahrt in einem Zeitschritt zurücklegt (C = 1); im allgemeinen Fall
+(Abschnitt 6, Rückwärtswelle w ≤ v_f) fließt y = min{n, Q, (w/v_f)(N − n)} über den Zellrand. Das LWR-Modell geht auf Lighthill und Whitham (1955) und Richards (1956) zurück; als Lösungsweg dafür dient das Godunov-Verfahren (unter anderem Lebacque 1995).
+Beides ist zitiert nach Helbing, „Traffic and related self-driven many-particle systems“ (arXiv cond-mat/0012229). „Regel 184 = Daganzo-Form mit Q = N“ ist eine eigene Aufzählung dieser Demo; zur Verwandtschaft mit dem Kinematic-Wave-Modell Daganzo,
+„In Traffic Flow, Cellular Automata = Kinematic Waves“, UCB-ITS-RR-2004-5.
         """
     )
 

@@ -4,7 +4,7 @@ Drei Rechenwege auf demselben Ring aus n Zellen mit Belegung c_i (0 oder 1; im C
 * `regel184`: die Zellularautomat-Regel mit der Wolfram-Nummer 184 (Nachbarschaftstabelle 10111000), Fahrzeuge fahren nach rechts.
 * `daganzo`: die Daganzo-Form des CTM, y_i = min(n_i, Q, N - n_{i+1}) und n_i' = n_i + y_{i-1} - y_i, mit Fassungsvermögen N = 1 je Zelle.
   Mit Q = N = 1 ist sie in allen Zuständen Regel 184 (gemessen durch Aufzählung aller 2^n Zustände, n = 3 bis 14: eigene Aufzählung dieser Demo,
-  die Verwandtschaft mit dem Kinematic-Wave-Modell ist in der Literatur bekannt, z. B. Daganzo 2006). Mit Q = 1/2 ist sie das Godunov-CTM zum Diagramm q = min(rho, 1 - rho) (Kapazität 1/2).
+  zur Verwandtschaft mit dem Kinematic-Wave-Modell Daganzo, UCB-ITS-RR-2004-5). Mit Q = 1/2 ist sie das Godunov-CTM zum Diagramm q = min(rho, 1 - rho) (Kapazität 1/2).
 * `godunov`: das Godunov-CTM aus `ztm_ctm` mit v_f = w = rho_j = 1 und C = 1 (dt / dx = 1): Kapazität 1/2, Bruchwerte statt 0/1."""
 
 from fractions import Fraction

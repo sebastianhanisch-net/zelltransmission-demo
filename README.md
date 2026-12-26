@@ -6,7 +6,7 @@ Erstes Stück der Linie **Verkehrsfluss** in der „Konzepte“-Reihe für die W
 
 ## Warum dieses Problem
 
-Ein Rückstau ist eine Welle der Dichte, und das CTM rechnet sie zellenweise nach. Ob und wie gut das gelingt, hängt an drei Dingen, die in Lehrtexten oft in einem Satz stehen und hier einzeln gemessen werden: ob die Fahrzeugzahl erhalten bleibt und die Front richtig läuft, wie schnell der Fehler mit feineren Zellen fällt (je Wellenart verschieden), und was bei einem zu großen Zeitschritt geschieht (keine Fehlermeldung, aber zwei verschiedene Arten von Falschheit).
+Ein Rückstau ist eine Welle der Dichte, und das CTM rechnet sie zellenweise nach. Ob und wie gut das gelingt, hängt an drei Dingen, die hier einzeln gemessen werden: ob die Fahrzeugzahl erhalten bleibt und die Front richtig läuft, wie schnell der Fehler mit feineren Zellen fällt (je Wellenart verschieden), und was bei einem zu großen Zeitschritt geschieht (keine Fehlermeldung, aber zwei verschiedene Arten von Falschheit).
 
 ## Kernfrage
 
@@ -23,7 +23,7 @@ Ein Rückstau ist eine Welle der Dichte, und das CTM rechnet sie zellenweise nac
 
 ## Methodik
 
-* **Erhaltung und Front:** 300 Läufe mit zufälligen Profilen (60 bis 159 Zellen), zwei Engpässen, festen Rändern und C zwischen 0,3 und 1 im Wechsel für beide Diagramme; je Lauf der Bilanzfehler und die Zahl der Zellen außerhalb [0, ρ_j]. Front: 200 zufällige Stöße je Diagramm, Steigung der Lage des halben Pegels über die zweite Hälfte der Zeit gegen Rankine-Hugoniot; Messauflösung Δx/(T/2).
+* **Erhaltung und Front:** 300 Läufe mit zufälligen Profilen (60 bis 159 Zellen), zwei Engpässen, festen Rändern und C zwischen 0,3 und 1 im Wechsel für beide Diagramme; je Lauf der Bilanzfehler und die Zahl der Zellen außerhalb [0, ρ_j]. Front: 200 zufällige Sprünge ρ_L < ρ_R je Diagramm (im Dreieck sind 165 davon Kontakte, keine Stöße), Steigung der Lage des halben Pegels über die zweite Hälfte der Zeit gegen Rankine-Hugoniot; Vergleichsmaß Δx/(T/2), eine Zelle je halbe Laufzeit (keine Grenze der Messgenauigkeit: die Lage wird zwischen den Zellmitten interpoliert).
 * **Ordnung:** Ausgleichsgerade von log(Fehler) über log(Δx) für N = 200 bis 25 600, je Zellzahl Mittel über vier Lagen der Sprungstelle (zwei ab N = 12 800). Bänder vorab: Stoß 0,90 bis 1,10, Greenshields-Fächer 0,70 bis 0,95, lineare Welle im Dreieck 0,40 bis 0,60.
 * **Fächer bei feinen Zellen:** eine Lage, N = 12 800 bis 204 800; Kriterium vorab: letzte zwei Ordnungen je Verdopplung im Mittel mindestens 0,92 „strebt gegen 1“, unter 0,88 „bleibt deutlich unter 1“, dazwischen „offen“.
 * **Zeitschritt:** (a) 40 000 Zufallstripel, Dichten 0 und ρ_j je in 12 % der Ziehungen, kleinstes C im Raster (Schritt 0,01) mit einer Dichte außerhalb [0, ρ_j]; (b) vier Klassen von Zustandspaaren (frei–frei, gestaut–gestaut, Auflösung, Aufbau) mit je 30 Zufallspaaren, 20 bis 160 Schritte, Kriterium vorab: ab 90 % der Paare außerhalb „divergiert“, bis 10 % „bleibt zulässig“, dazwischen „gemischt“.
@@ -38,9 +38,9 @@ Alle Tabellen sind aus `data/ztm_*.json` erzeugt (`tools/ztm_readme_tables.py`);
 
 Mit einem Fundamentaldiagramm (Dreieck oder Greenshields) und C ≤ 1 blieb die Fahrzeugzahl erhalten: In 300 Läufen mit Zufallsprofilen (nicht Riemann-Anfangswerten), zwei Engpässen und festen Rändern war der relative Bilanzfehler höchstens 6,9e-15, und nach 300 Schritten lag keine Zelle außerhalb von [0, ρ_j] (C zwischen 0,3 und 1).
 
-Die Front des Stoßes lief mit der Rankine-Hugoniot-Geschwindigkeit, innerhalb der Messauflösung (200 zufällige Stöße je Diagramm, C = 0,9, 24 km, 0,08 h):
+Die Front lief mit der Rankine-Hugoniot-Geschwindigkeit; die größte Abweichung liegt in jeder Zeile unter dem Vergleichsmaß Δx/(T/2) (200 zufällige Sprünge ρ_L < ρ_R je Diagramm, C = 0,9, 24 km, 0,08 h):
 
-| Diagramm | N | größte Abweichung (km/h) | mittlere (km/h) | Messauflösung dx/(T/2) (km/h) |
+| Diagramm | N | größte Abweichung (km/h) | mittlere (km/h) | Vergleichsmaß dx/(T/2) (km/h) |
 |---|---|---|---|---|
 | Dreieck | 200 | 0,607 | 0,030 | 3,000 |
 | Dreieck | 800 | 0,195 | 0,004 | 0,750 |
@@ -113,7 +113,7 @@ Die Ordnung je Verdopplung wechselt bei einer Lage zwischen größeren und klein
 | 60, 100 | 0,60 | 0,61 | 923 | 0 |
 | 60, 150 | 0,40 | 0,41 | 670 | 0 |
 
-Eine Zeitschrittbedingung der Form Δx/Δt ≥ min(u, w) (hier ohne Quellenangabe) ist in dieser Messung nicht reproduziert: Sie erlaubte für (100, 20) ein C bis 5, gemessen wird ab 1,01 verletzt; für w > v_f ergibt max(v_f, w) die gemessene Schwelle. Das ist eine Messung an einer Wahl von Zuständen (Tripel), kein Beweis. Die Originalarbeiten sind nicht gelesen; die gelesene Literatur nennt Δt ≤ Δx/v_f, was für w ≤ v_f dasselbe ist.
+Die Form mit min statt max, Δx/Δt ≥ min(v_f, w), genügt nicht: Sie erlaubte für (100, 20) ein C bis 5, gemessen wird ab 1,01 verletzt; für w > v_f ergibt max(v_f, w) die gemessene Schwelle. Dass C ≤ C* genügt, ergibt sich aus zwei Schranken: Aus einer Zelle fließt höchstens v_f ρ ab, und es fließt höchstens w (ρ_j − ρ) zu (Greenshields: w = v_f). Dass darüber der Bereich verlassen wird, zeigen zwei Tripel: leer, schwach belegt, leer für C > 1 und voll, fast voll, voll für C > v_f/w. Daganzo wählt in seinem Bericht von 1993 (Literatur unten) Zellenlänge = v_f · Δt, also C = 1, bei w ≤ v_f.
 
 **Zwei Gesichter bei C > 1.** Dreieck, 400 Zellen auf 20 km, feste Endzeit 0,06 h (die Schrittzahl ergibt sich aus C):
 
@@ -160,7 +160,7 @@ Die Fahrzeugzahl ist in diesen Läufen nicht mehr verlässlich (Bilanzfehler wac
 
 ### 4. Regel 184 und CTM
 
-Regel 184 (gegen die Wolfram-Tabelle 10111000 geprüft) ist die **Daganzo-Form** y_i = min(n_i, Q, N − n_{i+1}), n_i' = n_i + y_{i−1} − y_i mit Fassungsvermögen N = 1 und Sendegrenze Q = 1: in allen 2^n Zuständen, n = 3 bis 14. Dieselbe Form mit Q = N/2 ist in allen gezählten Zuständen das Godunov-CTM zum Diagramm min(ρ, 1 − ρ); es weicht von Regel 184 ab, indem es Bruchwerte statt 0/1 liefert (ein einzelnes Fahrzeug wird zu (½, ½)), nur „leer“ und „voll“ stimmen überein. „Regel 184 ist das CTM“ gilt also nur als Daganzo-Form mit Q = N. Das ist eine Aufzählung dieser Demo; die Verwandtschaft von Regel 184 und Kinematic-Wave-Modell mit Dreiecksdiagramm ist in der Literatur bekannt (z. B. Daganzo 2006, nur Titel und Zusammenfassung gesehen).
+Regel 184 (gegen die Wolfram-Tabelle 10111000 geprüft) ist die **Daganzo-Form** y_i = min(n_i, Q, N − n_{i+1}), n_i' = n_i + y_{i−1} − y_i mit Fassungsvermögen N = 1 und Sendegrenze Q = 1: in allen 2^n Zuständen, n = 3 bis 14. Dieselbe Form mit Q = N/2 ist in allen gezählten Zuständen das Godunov-CTM zum Diagramm min(ρ, 1 − ρ); es weicht von Regel 184 ab, indem es Bruchwerte statt 0/1 liefert (ein einzelnes Fahrzeug wird zu (½, ½)), nur „leer“ und „voll“ stimmen überein. „Regel 184 ist das CTM“ gilt also nur als Daganzo-Form mit Q = N. Das ist eine Aufzählung dieser Demo. Die Verwandtschaft ist beschrieben (Daganzo, UCB-ITS-RR-2004-5): Sein Automat CA(L) (so weit wie möglich vorrücken, höchstens θ Felder; für θ = 1 ist das die Bewegungsregel von Regel 184) stimmt bis auf etwa einen Stauabstand mit dem Kinematic-Wave-Modell mit Dreiecksdiagramm überein.
 
 | Ring n | Zustände 2^n | Godunov-CTM weicht von Regel 184 ab | Daganzo-Form Q = N weicht von Regel 184 ab | Daganzo-Form Q = N/2 weicht vom Godunov-CTM ab |
 |---|---|---|---|---|
@@ -175,8 +175,14 @@ Regel 184 (gegen die Wolfram-Tabelle 10111000 geprüft) ist die **Daganzo-Form**
 * **Nicht gegen Messdaten geprüft.** Alle Zahlen sind Annahmen; „−20 km/h“ ist das w des Dreiecks, kein Messwert über echte Straßen.
 * **Ordnungen** gelten für diese Strecke (24 km), Endzeit 0,08 h, C = 0,9 (und 0,5 in drei Fällen) und je Wellenart für die gemessenen Zustandspaare. Der Grenzwert der Fächerordnung jenseits N = 204 800 ist offen.
 * **Die Klassentabelle** zum zu großen Zeitschritt beruht auf je 30 Zufallspaaren; die Anteile schwanken mit der Stichprobe, und das Urteil einer Klasse kann an einer Grenze (10 % oder 90 %) mit ihr kippen. Warum die Klassen gestaut–gestaut und Auflösung zulässig bleiben, frei–frei meist (73 bis 87 %) nicht und Aufbau teilweise (3 bis 23 %), ist nicht untersucht.
-* **Die Zeitschrittbedingung mit max(v_f, w)** ist gemessen, nicht bewiesen; das Original ist nicht gelesen. Die Literaturangaben (Daganzo 1994/1995, Lebacque 1996, Lighthill-Whitham 1955, Richards 1956) sind nicht am Original geprüft.
+* **Die Zeitschrittbedingung** C ≤ v_f/max(v_f, w) sichert, dass die Dichten in [0, ρ_j] bleiben, nicht, dass die Rechnung genau ist.
 * **Der Browser wurde für diese Demo nicht benutzt:** Die Tests laufen mit Streamlits AppTest; Darstellung und Bedienung im Browser sind nicht geprüft.
+
+## Literatur
+
+* C. F. Daganzo, „The Cell Transmission Model. Part I: A Simple Dynamic Representation of Highway Traffic“, PATH Research Report UCB-ITS-PRR-93-7, 1993 ([eScholarship](https://escholarship.org/uc/item/0b6612tk)); gelesen: Abschnitte 2, 3 und 6.
+* C. F. Daganzo, „In Traffic Flow, Cellular Automata = Kinematic Waves“, Research Report UCB-ITS-RR-2004-5, 2004 ([eScholarship](https://escholarship.org/uc/item/8ht0z7mk)).
+* D. Helbing, „Traffic and related self-driven many-particle systems“ ([arXiv cond-mat/0012229](https://arxiv.org/abs/cond-mat/0012229)); danach zitiert: Lighthill und Whitham (1955), Richards (1956), Lebacque (1995).
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -191,7 +197,7 @@ Der Plan (Messungen eines Vorläufers mit anderen Zufalls-Seeds) wurde mit eigen
 
 ## Tests
 
-`python -m pytest tests -q` (Test-venv, `requirements-dev.txt`): **247 Tests**, davon 2 übersprungen, wenn die Nachbar-Demos mit Kopien des CTM-Kerns nicht im Ordner liegen. Laufzeit rund 1 Minute.
+`python -m pytest tests -q` (Test-venv, `requirements-dev.txt`): **249 Tests**, davon 2 übersprungen, wenn die Nachbar-Demos mit Kopien des CTM-Kerns nicht im Ordner liegen. Laufzeit rund 1 Minute.
 
 * **CTM-Kern** (`test_ctm.py`): Handrechnungen (Fluss und Update an Mini-Instanzen, Auflösung, Stoß, Engpass, Ring), ein eigenes Godunov-Verfahren in exakten Brüchen (`fractions`) als Orakel auf Zufallsprofilen, Erhaltung in 300 Läufen, Monotonie, die Schwelle C* durch Aufzählung von Tripeln, Randfälle.
 * **Orakel** (`test_oracle_zelltransmission.py`): der Godunov-Fluss in der Min-Max-Form (ohne Senden und Empfangen) rechnet ganze Läufe, auch mit Kapazitätsgrenzen, festen Rändern und Ring, und stimmt mit dem Kern auf 1e-9 überein (beide Diagramme, 40 Zufallsprofile je Diagramm); die Front des Stoßes liegt bei Rankine-Hugoniot; der Fehler gegen die exakte Lösung fällt bei jeder Wellenart.
@@ -201,7 +207,7 @@ Der Plan (Messungen eines Vorläufers mit anderen Zufalls-Seeds) wurde mit eigen
 * **Aussagen** (`test_claims.py`): jede Tabelle dieser README wird aus `data/` neu gebildet und zeilenweise gesucht; die Sätze mit Zahlen und Bedingungen sind als Aussagen über ganze Reihen geprüft (zum Beispiel alle zehn Ordnungen im Band, alle Rasterpunkte bis C*, alle 2^n − 2 Abweichungen).
 * **Oberfläche:** AppTest-Rauchtest (jeder Button, jeder Regler am Minimum und Maximum), alle fünf Experimente einzeln, Footer, Laufzeit-Importe, `modul_frisch.py`.
 
-Nicht geprüft: der Browser (Darstellung, Mausbedienung), ein Lauf unter Linux und der Streamlit-Server (`streamlit run`).
+Unter Linux laufen die Tests in GitHub Actions (Python 3.12). Nicht geprüft: der Browser (Darstellung, Mausbedienung); die Tests nutzen AppTest und starten keinen Streamlit-Server.
 
 ## Dateistruktur
 

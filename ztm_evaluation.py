@@ -374,8 +374,8 @@ def kernfragen():
     dt, st = front["dauertest"], front["stoesse"]
     erhaltung = (
         f"**1. Erhaltung und Front.** Mit einem Fundamentaldiagramm (Dreieck oder Greenshields) und C ≤ 1 blieb die Fahrzeugzahl erhalten: in {dt['laeufe']} Läufen mit Zufallsprofilen (nicht Riemann-Anfangswerten), zwei Engpässen und festen Rändern "
-        f"war der relative Bilanzfehler höchstens {sig(dt['bilanz'], 2)}, und nach 300 Schritten lag keine Zelle außerhalb von [0, ρ_j] (C zwischen 0,3 und 1). Die Rückstaufront lief mit der Rankine-Hugoniot-Geschwindigkeit: größte Abweichung bei N = 800 "
-        f"{dez(st['dreieck|800']['groesste'], 2)} km/h (Dreieck) und {dez(st['greenshields|800']['groesste'], 2)} km/h (Greenshields) über je {st['dreieck|800']['anzahl']} zufällige Stöße, bei einer Messauflösung von {dez(st['dreieck|800']['aufloesung'], 2)} km/h."
+        f"war der relative Bilanzfehler höchstens {sig(dt['bilanz'], 2)}, und nach 300 Schritten lag keine Zelle außerhalb von [0, ρ_j] (C zwischen 0,3 und 1). Die Front eines Sprungs ρ_L < ρ_R lief mit der Rankine-Hugoniot-Geschwindigkeit: größte Abweichung bei N = 800 "
+        f"{dez(st['dreieck|800']['groesste'], 2)} km/h (Dreieck) und {dez(st['greenshields|800']['groesste'], 2)} km/h (Greenshields) über je {st['dreieck|800']['anzahl']} zufällige Sprünge (zum Vergleich: eine Zelle je halbe Laufzeit sind {dez(st['dreieck|800']['aufloesung'], 2)} km/h)."
     )
     ordnung09 = lambda name: dez(kv[f"{name}|{C.DEFAULT_C}"]["ordnung"], 2)      # eingefrorene Reihen bei C = 0,9
     f_aufl = fein["faelle"]["aufloesung_120_30"]
